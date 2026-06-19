@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vertex CRM | Client Lead Management System</title>
+  <!-- Google Fonts - Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Styling -->
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+  <!-- ========================================== -->
+  <!-- 1. LOGIN SCREEN -->
+  <!-- ========================================== -->
+  <div id="login-screen" class="login-screen">
+    <div class="login-background-glow"></div>
+    <div class="login-card glass">
+      <div class="login-header">
+        <div class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <span>Vertex CRM</span>
+        </div>
+        <h2>Welcome back</h2>
+        <p>Access your admin control panel</p>
+      </div>
+      
+      <form id="login-form" class="login-form">
+        <div class="form-group">
+          <label for="login-username">Username</label>
+          <div class="input-with-icon">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="login-username" placeholder="Enter username" required value="admin">
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <div class="input-with-icon">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" placeholder="Enter password" required value="admin123">
+          </div>
+        </div>
+        
+        <div id="login-error" class="login-error hidden">
+          <i class="fa-solid fa-circle-exclamation"></i>
+          <span id="login-error-msg">Invalid username or password.</span>
+        </div>
+        
+        <button type="submit" class="btn btn-primary btn-block">
+          <span>Sign In</span> <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        </button>
+      </form>
+      
+      <div class="login-footer">
+        <p>Demo Admin Credentials:</p>
+        <p><strong>admin</strong> / <strong>admin123</strong></p>
+      </div>
+    </div>
+  </div>
+  <!-- ========================================== -->
+  <!-- 2. MAIN CRM DASHBOARD SHELL -->
+  <!-- ========================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    
+    <!-- SIDEBAR NAVIGATION -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <div class="logo-icon"><i class="fa-solid fa-chart-line"></i></div>
+          <span>Vertex CRM</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <ul>
+          <li>
+            <a href="#" class="menu-item active" data-view="dashboard">
+              <i class="fa-solid fa-square-poll-vertical"></i>
+              <span>Dashboard</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-view="leads">
+              <i class="fa-solid fa-user-group"></i>
+              <span>Leads Management</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-view="add-lead">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>Add New Lead</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="menu-item" data-view="contact-sim">
+              <i class="fa-solid fa-globe"></i>
+              <span>Form Simulator</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <div class="admin-user-info">
+          <div class="avatar"><i class="fa-solid fa-circle-user"></i></div>
+          <div class="user-details">
+            <span class="user-name" id="admin-display-name">Admin</span>
+            <span class="user-role">Administrator</span>
+          </div>
+        </div>
+        <button id="btn-logout" class="btn btn-logout btn-block">
+          <i class="fa-solid fa-right-from-bracket"></i> <span>Log Out</span>
+        </button>
+      </div>
+    </aside>
+    <!-- MAIN CONTENT VIEW WRAPPER -->
+    <main class="main-content">
+      
+      <!-- TOP BAR HEADER -->
+      <header class="content-header">
+        <div class="header-left">
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <button id="btn-reset-db" class="btn btn-secondary btn-sm" title="Reset leads database to sample seeds">
+            <i class="fa-solid fa-arrow-rotate-left"></i> Reset Demo DB
+          </button>
+          <div class="live-indicator-container">
+            <span class="pulse-dot"></span>
+            <span class="indicator-text">System Active</span>
+          </div>
+        </div>
+      </header>
+      
+      <div class="content-body">
+        
+        <!-- ========================================== -->
+        <!-- VIEW: DASHBOARD (ANALYTICS & METRICS) -->
+        <!-- ========================================== -->
+        <section id="view-dashboard" class="content-view active">
+          <!-- METRIC CARDS -->
+          <div class="metrics-grid">
+            <div class="metric-card glass">
+              <div class="metric-icon blue"><i class="fa-solid fa-users"></i></div>
+              <div class="metric-details">
+                <span class="metric-label">Total Leads</span>
+                <h3 class="metric-val" id="metric-total">0</h3>
+              </div>
+            </div>
+            
+            <div class="metric-card glass">
+              <div class="metric-icon yellow"><i class="fa-solid fa-hourglass-half"></i></div>
+              <div class="metric-details">
+                <span class="metric-label">New Leads</span>
+                <h3 class="metric-val" id="metric-new">0</h3>
+              </div>
+            </div>
+            
+            <div class="metric-card glass">
+              <div class="metric-icon purple"><i class="fa-solid fa-phone-volume"></i></div>
+              <div class="metric-details">
+                <span class="metric-label">Contacted</span>
+                <h3 class="metric-val" id="metric-contacted">0</h3>
+              </div>
+            </div>
+            
+            <div class="metric-card glass">
+              <div class="metric-icon green"><i class="fa-solid fa-circle-check"></i></div>
+              <div class="metric-details">
+                <span class="metric-label">Converted</span>
+                <h3 class="metric-val" id="metric-converted">0</h3>
+              </div>
+            </div>
+            <div class="metric-card glass">
+              <div class="metric-icon cyan"><i class="fa-solid fa-arrow-trend-up"></i></div>
+              <div class="metric-details">
+                <span class="metric-label">Conversion Rate</span>
+                <h3 class="metric-val" id="metric-rate">0%</h3>
+              </div>
+            </div>
+          </div>
+          <!-- ANALYTICS CHARTS GRID -->
+          <div class="charts-grid">
+            <!-- Lead Volume Timeline -->
+            <div class="chart-card glass">
+              <div class="chart-header">
+                <h3>Lead Acquisition Trend</h3>
+                <p>Volume captured over the last 7 days</p>
+              </div>
+              <div class="chart-container" id="timeline-chart-container">
+                <!-- Custom SVG Line Chart will be injected here -->
+              </div>
+            </div>
+            <!-- Lead Sources breakdown -->
+            <div class="chart-card glass">
+              <div class="chart-header">
+                <h3>Lead Sources Distribution</h3>
+                <p>Lead origins breakdown</p>
+              </div>
+              <div class="chart-container" id="source-chart-container">
+                <!-- Custom SVG Bar Chart will be injected here -->
+              </div>
+            </div>
+          </div>
+          <!-- RECENT LEADS & NOTE LOGS -->
+          <div class="dashboard-lists-grid">
+            <div class="list-card glass">
+              <div class="list-card-header">
+                <h3>Recently Added Leads</h3>
+                <button class="btn btn-link btn-view-all-leads">View All</button>
+              </div>
+              <div class="list-card-body">
+                <div class="recent-leads-list" id="recent-leads-list">
+                  <!-- Injected via JavaScript -->
+                  <div class="loading-placeholder">Loading recent leads...</div>
+                </div>
+              </div>
+            </div>
+            <div class="list-card glass">
+              <div class="list-card-header">
+                <h3>Latest Follow-Up Logs</h3>
+              </div>
+              <div class="list-card-body">
+                <div class="recent-notes-list" id="recent-notes-list">
+                  <!-- Injected via JavaScript -->
+                  <div class="loading-placeholder">Loading latest activity...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- ========================================== -->
+        <!-- VIEW: LEADS LIST (SEARCH, FILTERS, TABLE) -->
+        <!-- ========================================== -->
+        <section id="view-leads" class="content-view hidden">
+          <!-- SEARCH AND FILTERS BAR -->
+          <div class="filters-card glass">
+            <div class="filter-group-row">
+              <div class="search-input-wrapper">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="leads-search" placeholder="Search by name, email, company...">
+              </div>
+              
+              <div class="select-wrapper">
+                <label for="filter-status">Status</label>
+                <select id="filter-status">
+                  <option value="all">All Statuses</option>
+                  <option value="new">New</option>
+                  <option value="contacted">Contacted</option>
+                  <option value="converted">Converted</option>
+                  <option value="lost">Lost</option>
+                </select>
+              </div>
+              <div class="select-wrapper">
+                <label for="filter-source">Source</label>
+                <select id="filter-source">
+                  <option value="all">All Sources</option>
+                  <option value="Website">Website</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Referral">Referral</option>
+                  <option value="Cold Reach">Cold Reach</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="select-wrapper">
+                <label for="sort-leads">Sort By</label>
+                <select id="sort-leads">
+                  <option value="createdAt-desc">Date Added (Newest)</option>
+                  <option value="createdAt-asc">Date Added (Oldest)</option>
+                  <option value="name-asc">Name (A-Z)</option>
+                  <option value="name-desc">Name (Z-A)</option>
+                  <option value="status-asc">Status (A-Z)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <!-- LEADS TABLE CARD -->
+          <div class="table-card glass">
+            <div class="table-responsive">
+              <table class="leads-table">
+                <thead>
+                  <tr>
+                    <th>Lead Name</th>
+                    <th>Company</th>
+                    <th>Source</th>
+                    <th>Date Added</th>
+                    <th>Status</th>
+                    <th class="text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="leads-table-body">
+                  <!-- Injected via JavaScript -->
+                  <tr>
+                    <td colspan="6" class="text-center py-4">Loading leads database...</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <div class="table-footer">
+              <span id="leads-count-label">Showing 0 leads</span>
+            </div>
+          </div>
+        </section>
+        <!-- ========================================== -->
+        <!-- VIEW: ADD LEAD FORM -->
+        <!-- ========================================== -->
+        <section id="view-add-lead" class="content-view hidden">
+          <div class="form-container-card glass">
+            <div class="form-card-header">
+              <h2>Manually Register New Lead</h2>
+              <p>Add a new prospect details to the CRM pipeline</p>
+            </div>
+            
+            <form id="add-lead-form" class="crm-form">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="lead-form-name">Full Name <span class="required">*</span></label>
+                  <div class="input-with-icon">
+                    <i class="fa-regular fa-user"></i>
+                    <input type="text" id="lead-form-name" placeholder="John Doe" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="lead-form-email">Email Address <span class="required">*</span></label>
+                  <div class="input-with-icon">
+                    <i class="fa-regular fa-envelope"></i>
+                    <input type="email" id="lead-form-email" placeholder="john.doe@example.com" required>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="lead-form-phone">Phone Number</label>
+                  <div class="input-with-icon">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="tel" id="lead-form-phone" placeholder="+1 (555) 123-4567">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="lead-form-company">Company Name</label>
+                  <div class="input-with-icon">
+                    <i class="fa-regular fa-building"></i>
+                    <input type="text" id="lead-form-company" placeholder="Acme Corporation">
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="lead-form-source">Lead Source</label>
+                  <div class="select-wrapper border-input">
+                    <select id="lead-form-source">
+                      <option value="Website">Website</option>
+                      <option value="LinkedIn">LinkedIn</option>
+                      <option value="Referral">Referral</option>
+                      <option value="Cold Reach">Cold Reach</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="lead-form-status">Initial Pipeline Status</label>
+                  <div class="select-wrapper border-input">
+                    <select id="lead-form-status">
+                      <option value="new">New (Uncontacted)</option>
+                      <option value="contacted">Contacted (In Progress)</option>
+                      <option value="converted">Converted (Won Client)</option>
+                      <option value="lost">Lost</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+              <div class="form-group full-width mt-3">
+                <label for="lead-form-note">Initial Follow-up / Notes</label>
+                <textarea id="lead-form-note" rows="4" placeholder="Enter any initial information or details about this discovery inquiry..."></textarea>
+              </div>
+              <div class="form-actions mt-4">
+                <button type="button" class="btn btn-secondary" id="btn-add-lead-clear">Clear Form</button>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fa-solid fa-plus"></i> Save Lead Prospect
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+        <!-- ========================================== -->
+        <!-- VIEW: WEBSITE CONTACT FORM SIMULATOR -->
+        <!-- ========================================== -->
+        <section id="view-contact-sim" class="content-view hidden">
+          <div class="sim-grid">
+            <!-- Left Side: Code description and how it works -->
+            <div class="sim-info-card glass">
+              <div class="sim-header">
+                <span class="api-tag">PUBLIC API ENDPOINT</span>
+                <h2>How Leads Enter the CRM</h2>
+                <p>In a production system, whenever a visitor fills out the contact form on your client's business website, an API request is fired to your CRM database. Here is how that integration looks:</p>
+              </div>
+              
+              <div class="code-snippet-box">
+                <div class="snippet-header">
+                  <span>HTML / JS Integration snippet</span>
+                  <button class="btn-copy-code" title="Copy code"><i class="fa-regular fa-copy"></i></button>
+                </div>
+                <pre><code>// Submitting form from external website
+fetch('http://localhost:5000/api/leads', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    name: "Client Name",
+    email: "client@email.com",
+    phone: "+1 (555) 000-0000",
+    company: "Company LLC",
+    source: "Website",
+    initialNote: "Form message content"
+  })
+})
+.then(res => res.json())
+.then(data => console.log('Lead captured!'));</code></pre>
+              </div>
+              
+              <div class="integration-features">
+                <div class="feature-item">
+                  <div class="f-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                  <div class="f-text">
+                    <h4>CORS-Enabled Endpoint</h4>
+                    <p>Allows submissions from any external website domain safely.</p>
+                  </div>
+                </div>
+                <div class="feature-item">
+                  <div class="f-icon"><i class="fa-solid fa-bolt"></i></div>
+                  <div class="f-text">
+                    <h4>Real-time Pipeline Sync</h4>
+                    <p>Leads immediately appear in your Admin dashboard as <strong>New</strong>.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Right Side: The simulated interactive public form itself -->
+            <div class="sim-form-card">
+              <div class="sim-form-header">
+                <div class="sim-browser-bar">
+                  <span class="dot red"></span>
+                  <span class="dot yellow"></span>
+                  <span class="dot green"></span>
+                  <span class="address-bar"><i class="fa-solid fa-lock"></i> https://mybusiness.com/contact</span>
+                </div>
+                <div class="mock-website-hero">
+                  <h3>Get a Free Consultation</h3>
+                  <p>Leave a message and our team will get back to you within 24 hours.</p>
+                </div>
+              </div>
+              
+              <div class="sim-form-body">
+                <form id="contact-sim-form">
+                  <div class="form-group">
+                    <label for="sim-name">Your Name</label>
+                    <input type="text" id="sim-name" placeholder="Alice Smith" required>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="sim-email">Email Address</label>
+                    <input type="email" id="sim-email" placeholder="alice@acmedesign.com" required>
+                  </div>
+                  
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="sim-phone">Phone (Optional)</label>
+                      <input type="tel" id="sim-phone" placeholder="+1 (555) 789-0123">
+                    </div>
+                    <div class="form-group">
+                      <label for="sim-company">Company (Optional)</label>
+                      <input type="text" id="sim-company" placeholder="Acme Creative Studio">
+                    </div>
+                  </div>
+                  
+                  <div class="form-group">
+                    <label for="sim-message">Briefly describe your project needs</label>
+                    <textarea id="sim-message" rows="3" placeholder="We are looking to rebuild our company website and integrate a booking system. Need it done in 4 weeks." required></textarea>
+                  </div>
+                  
+                  <button type="submit" class="btn btn-primary btn-block mock-btn">
+                    <span>Submit Request</span> <i class="fa-regular fa-paper-plane"></i>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- ========================================== -->
+    <!-- 3. SLIDE-OVER LEAD DETAIL DRAWER MODAL -->
+    <!-- ========================================== -->
+    <div id="detail-drawer-overlay" class="drawer-overlay hidden">
+      <div id="detail-drawer" class="detail-drawer glass">
+        <!-- Drawer Header -->
+        <div class="drawer-header">
+          <div class="drawer-header-left">
+            <span class="drawer-lead-id" id="drawer-id-label">LEAD #123</span>
+            <h2 id="drawer-name">Lead Detail Title</h2>
+            <div class="drawer-meta-row">
+              <span class="drawer-meta-item" id="drawer-company-label"><i class="fa-regular fa-building"></i> Company</span>
+              <span class="drawer-meta-item" id="drawer-date-label"><i class="fa-regular fa-calendar"></i> Date added</span>
+            </div>
+          </div>
+          <button id="btn-close-drawer" class="btn-close-drawer"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <!-- Drawer Content Body -->
+        <div class="drawer-body">
+          
+          <!-- Contact Detail Cards -->
+          <div class="drawer-section">
+            <div class="contact-details-grid">
+              <div class="contact-detail-item">
+                <span class="detail-label">Email Address</span>
+                <a href="#" id="drawer-email-link" class="detail-val link-email">email@address.com</a>
+              </div>
+              <div class="contact-detail-item">
+                <span class="detail-label">Phone Number</span>
+                <span id="drawer-phone" class="detail-val">+1 (555) 000-0000</span>
+              </div>
+              <div class="contact-detail-item">
+                <span class="detail-label">Lead Source</span>
+                <span id="drawer-source" class="detail-val source-badge">Website</span>
+              </div>
+              <div class="contact-detail-item">
+                <span class="detail-label">Current Pipeline Status</span>
+                <span id="drawer-status-badge" class="status-badge new">New</span>
+              </div>
+            </div>
+          </div>
+          <!-- Pipeline status modifier -->
+          <div class="drawer-section border-top">
+            <h3>Update Lead Status</h3>
+            <p class="section-desc">Change this prospect's position in the sales funnel.</p>
+            <div class="status-change-buttons">
+              <button class="btn btn-status-change status-new" data-status="new">
+                <i class="fa-solid fa-hourglass-half"></i> New
+              </button>
+              <button class="btn btn-status-change status-contacted" data-status="contacted">
+                <i class="fa-solid fa-phone-volume"></i> Contacted
+              </button>
+              <button class="btn btn-status-change status-converted" data-status="converted">
+                <i class="fa-solid fa-circle-check"></i> Converted
+              </button>
+              <button class="btn btn-status-change status-lost" data-status="lost">
+                <i class="fa-solid fa-circle-xmark"></i> Lost
+              </button>
+            </div>
+          </div>
+          <!-- Follow-up Timeline & Notes -->
+          <div class="drawer-section border-top flex-grow">
+            <h3>Follow-up & Notes Timeline</h3>
+            <p class="section-desc">Log discovery details, interaction logs, and meeting minutes.</p>
+            
+            <!-- Add note form -->
+            <form id="add-note-form" class="add-note-form">
+              <textarea id="note-input" rows="2" placeholder="Write a new follow-up log entry..." required></textarea>
+              <button type="submit" class="btn btn-primary btn-sm mt-1">
+                <i class="fa-regular fa-comment-dots"></i> Add Note
+              </button>
+            </form>
+            <!-- Timeline -->
+            <div class="timeline-container" id="notes-timeline">
+              <!-- Injected dynamically -->
+              <div class="timeline-item">
+                <span class="timeline-date">Just Now</span>
+                <div class="timeline-content">No activity logs recorded.</div>
+              </div>
+            </div>
+          </div>
+          <!-- Danger Zone -->
+          <div class="drawer-section border-top danger-zone">
+            <h3>Danger Zone</h3>
+            <button id="btn-delete-lead" class="btn btn-danger btn-block btn-sm">
+              <i class="fa-regular fa-trash-can"></i> Delete Lead Permanently
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Javascript Logic -->
+  <script src="index.js" type="module"></script>
+</body>
+</html>
